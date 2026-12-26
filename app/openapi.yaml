@@ -1,0 +1,113 @@
+swagger: "2.0"
+
+info:
+  title: Zen SPA API
+  version: "1.0"
+
+basePath: /
+
+paths:
+  /api/v1/masajes:
+    get:
+      summary: Get all massages
+      responses:
+        200:
+          description: List of massages
+          schema:
+            type: array
+            items:
+              $ref: '#/definitions/Masaje'
+
+    post:
+      summary: Create a massage
+      parameters:
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/MasajeInput'
+      responses:
+        201:
+          description: Massage created
+
+  /api/v1/masajes/{id}:
+    get:
+      summary: Get a massage by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        200:
+          description: Massage found
+          schema:
+            $ref: '#/definitions/Masaje'
+
+    put:
+      summary: Update a massage
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+        - in: body
+          name: body
+          required: true
+          schema:
+            $ref: '#/definitions/MasajeInput'
+      responses:
+        200:
+          description: Massage updated
+
+    delete:
+      summary: Delete a massage
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        200:
+          description: Deleted
+
+definitions:
+  Masaje:
+    type: object
+    properties:
+      id:
+        type: integer
+      nombre:
+        type: string
+      duracion:
+        type: integer
+      precio:
+        type: number
+      individual:
+        type: boolean
+      user_id:
+        type: string
+      filename:
+        type: string
+
+  MasajeInput:
+    type: object
+    required:
+      - nombre
+      - duracion
+      - precio
+      - individual
+      - user_id
+    properties:
+      nombre:
+        type: string
+      duracion:
+        type: integer
+      precio:
+        type: number
+      individual:
+        type: boolean
+      user_id:
+        type: string
+      filename:
+        type: string

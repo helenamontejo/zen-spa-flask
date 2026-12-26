@@ -1,0 +1,84 @@
+{% extends "layout.html" %}
+
+{% block title %}Zen Spa - List of massages{% endblock %}
+
+{% block content %}
+<section class="contenido">
+  <h2>List of massages</h2>
+
+  <!-- FILTER FORM -->
+  <form method="get" action="/masajes" class="filtros">
+    <input 
+      type="text"
+      name="nombre"
+      placeholder="Search by name"
+      value="{{ request.args.get('nombre','') }}"
+    >
+
+    <select name="precio">
+      <option value="">All prices</option>
+      <option value="menor100" {% if request.args.get('precio')=="menor100" %}selected{% endif %}>Under 100€</option>
+      <option value="entre100y120" {% if request.args.get('precio')=="entre100y120" %}selected{% endif %}>Between 100€ and 120€</option>
+      <option value="mayor120" {% if request.args.get('precio')=="mayor120" %}selected{% endif %}>Over 120€</option>
+    </select>
+
+    <button type="submit">Filter</button>
+  </form>
+
+  {% if masajes|length == 0 %}
+    <p>No massages match those filters.</p>
+  {% endif %}
+
+  <table>
+    <tr>
+      <th>Image</th>
+      <th>Name</th>
+      <th>Duration</th>
+      <th>Price</th>
+      <th>Individual</th>
+      <th>User</th>
+      <th>Actions</th>
+    </tr>
+
+    {% for masaje in masajes %}
+    <tr>
+      <td>
+        {% if masaje.filename %}
+          <img src="{{ url_for('assets', filename='thumbnails/' + masaje.filename) }}"
+               alt="Photo"
+               width="80"
+               style="border-radius:10px;">
+        {% endif %}
+      </td>
+
+      <td>
+        <a href="/masajes/{{ masaje.id }}" class="nombre-masaje">
+          {{ masaje.nombre }}
+        </a>
+      </td>
+      <td>{{ masaje.duracion }}</td>
+      <td>{{ masaje.precio }}€</td>
+      <td>{{ "Yes" if masaje.individual else "No" }}</td>
+      <td>{{ masaje.user.username }}</td>
+
+      <td>
+        {% if session.get("user_id") and (session.get("role") == "admin" or masaje.user_id == session.get("user_id")) %}
+          <a href="/masajes/{{ masaje.id }}/edit" class="button">Edit</a>
+
+          <form action="/masajes/{{ masaje.id }}/delete" method="post" style="display:inline;">
+            <button type="submit">Delete</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <div class="centrado">
+    {% if session.get("user_id") %}
+      <a href="/masajes/new" class="button">New massage</a>
+    {% endif %}
+  </div>
+
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block title %}Zen Spa - List of users{% endblock %}
+
+{% block content %}
+<section class="contenido">
+  <h2>List of users</h2>
+
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Actions</th>
+    </tr>
+
+    {% for usuario in usuarios %}
+    <tr>
+      <td>
+        <a href="/usuarios/{{ usuario.id }}" class="nombre-usuario">
+          {{ usuario.username }}
+        </a>
+      </td>
+      <td>{{ usuario.email }}</td>
+      <td>{{ usuario.role }}</td>
+      <td>
+        <a href="/usuarios/{{ usuario.id }}/edit" class="button">Edit</a>
+
+        <form action="/usuarios/{{ usuario.id }}/delete" method="post" style="display:inline;">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <div class="centrado">
+    <a href="/usuarios/new" class="button">New user</a>
+  </div>
+</section>
+{% endblock %}

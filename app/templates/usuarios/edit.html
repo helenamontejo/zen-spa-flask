@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block title %}Zen Spa - Edit user{% endblock %}
+
+{% block content %}
+<section class="contenido">
+  <h2>Edit user</h2>
+
+  <form method="post" action="/usuarios/{{ usuario.id }}/edit">
+    <label>Name</label>
+    <input type="text" name="username" value="{{ usuario.username }}" required>
+
+    <label>Email</label>
+    <input type="email" name="email" value="{{ usuario.email }}" required>
+
+    <label>Password (leave blank to keep the current one)</label>
+    <input type="text" name="password" placeholder="****">
+
+    <label>Role</label>
+    <select name="role">
+      <option value="user" {% if usuario.role == 'user' %}selected{% endif %}>User</option>
+      <option value="admin" {% if usuario.role == 'admin' %}selected{% endif %}>Admin</option>
+    </select>
+
+    <button type="submit">Update</button>
+  </form>
+</section>
+{% endblock %}

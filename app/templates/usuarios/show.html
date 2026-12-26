@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block title %}Zen Spa - User details{% endblock %}
+
+{% block content %}
+<section class="contenido">
+  <h2>User details</h2>
+
+  <div class="detalle-masaje-centrado">
+    <div class="detalle-info-solo">
+      <ul>
+        <li><strong>Name:</strong> {{ usuario.username }}</li>
+        <li><strong>Email:</strong> {{ usuario.email }}</li>
+        <li><strong>Role:</strong> {{ usuario.role }}</li>
+        <li><strong>Password:</strong> ****</li>
+      </ul>
+    </div>
+
+    <div class="botones-detalle">
+      <a href="/usuarios/{{ usuario.id }}/edit" class="button">Edit user</a>
+
+      <form action="/usuarios/{{ usuario.id }}/delete" method="post" style="display:inline;">
+        <button type="submit">Delete user</button>
+      </form>
+
+      <a href="/usuarios" class="button">Back to the list</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

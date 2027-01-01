@@ -1,6 +1,6 @@
 # Zen Spa
 
-Flask web application to manage the massages of a spa and its users, with a documented REST API. Web technologies coursework, built in five stages in March 2026. Some code identifiers, routes and database fields are in Spanish.
+Flask web application to manage the massages of a spa and its users, with a documented REST API. Built in five stages in March 2026. Some code identifiers, routes and database fields are in Spanish.
 
 ## Features
 - CRUD of massages (name, duration, price, whether it is individual and an optional image) with data validation.
